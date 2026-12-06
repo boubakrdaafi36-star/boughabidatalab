@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% block title %}Services et tarifs — {{ site.brand }}{% endblock %}
+{% block content %}
+<section class="pagehead">
+  <div class="wrap">
+    <h1 class="display display--page">Services et tarifs</h1>
+    <p class="lede">Chaque projet commence par un appel gratuit, puis un devis fixe. Les fourchettes ci-dessous dépendent du nombre de fichiers et de la complexité.</p>
+  </div>
+</section>
+
+<section class="band band--tight">
+  <div class="wrap">
+    <div class="pricetable" role="table" aria-label="Services, livrables et tarifs">
+      <div class="pricetable__head" role="row">
+        <span role="columnheader">Service</span>
+        <span role="columnheader">Votre situation</span>
+        <span role="columnheader">Ce que vous recevez</span>
+        <span role="columnheader">Délai</span>
+        <span role="columnheader">Prix</span>
+      </div>
+      {% for s in services %}
+      <div class="pricetable__row" role="row" id="{{ s.slug }}">
+        <h2 class="pricetable__name" role="cell">{{ s.name }}</h2>
+        <p role="cell" data-label="Votre situation">{{ s.problem }}</p>
+        <p role="cell" data-label="Ce que vous recevez">{{ s.delivery }}</p>
+        <p role="cell" data-label="Délai">{{ s.delay }}</p>
+        <p role="cell" class="pricetable__price" data-label="Prix">{{ s.price }}</p>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="band band--ink">
+  <div class="wrap">
+    <div class="section-head"><h2 class="h2">Déroulement</h2></div>
+    <ol class="steps">
+      {% for title, text in process %}
+      <li class="steps__item">
+        <span class="steps__n" aria-hidden="true">{{ forloop.counter }}</span>
+        <h3 class="steps__title">{{ title }}</h3>
+        <p>{{ text }}</p>
+      </li>
+      {% endfor %}
+    </ol>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap split">
+    <h2 class="h2">Conditions</h2>
+    <ul class="checks">
+      {% for p in principles %}<li>{{ p }}</li>{% endfor %}
+    </ul>
+  </div>
+</section>
+
+<section class="band band--blue">
+  <div class="wrap cta">
+    <h2 class="h2">Un besoin qui n'est pas dans la liste ?</h2>
+    <p>Décrivez votre besoin. Je vous dis rapidement si je peux y répondre, et sous quelle forme.</p>
+    <a class="btn btn--light" href="{% url 'contact' %}?sujet=autre">Décrire mon besoin</a>
+  </div>
+</section>
+{% endblock %}

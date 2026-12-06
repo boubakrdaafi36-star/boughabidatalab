@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}À propos — {{ site.brand }}{% endblock %}
+{% block content %}
+<section class="pagehead">
+  <div class="wrap">
+    <h1 class="display display--page">{{ site.owner }}</h1>
+    <p class="lede">{{ site.owner_title }}. Je fonde {{ site.brand }} pour mettre l'analyse de données à la portée des investisseurs et des PME marocaines.</p>
+  </div>
+</section>
+
+<section class="band band--tight">
+  <div class="wrap split">
+    <h2 class="h2">Parcours</h2>
+        <div class="prose">
+      <p>Ingénieur de formation, je prépare un doctorat en économie quantitative. Mes travaux portent sur l'économie appliquée et l'économétrie des séries temporelles, avec plusieurs articles et working papers publiés.</p>
+      <p>Cette double compétence, code et économie, me permet de comprendre vos chiffres autant que vos outils : un rapport financier n'est pas seulement un tableau à remplir, c'est une décision à éclairer.</p>
+      <p>Ma méthode est simple : comprendre votre question, travailler sur vos vraies données, et vous remettre des résultats clairs, expliqués simplement et utiles à la décision.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band band--ink">
+  <div class="wrap split">
+    <h2 class="h2">Engagements</h2>
+    <ul class="checks checks--light">
+      {% for p in principles %}<li>{{ p }}</li>{% endfor %}
+    </ul>
+  </div>
+</section>
+
+<section class="band band--blue">
+  <div class="wrap cta">
+    <h2 class="h2">Parlons de votre projet.</h2>
+    <a class="btn btn--light" href="{% url 'contact' %}">Réserver un appel gratuit</a>
+  </div>
+</section>
+{% endblock %}

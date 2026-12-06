@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block content %}
+
+<section class="hero">
+  <div class="wrap hero__grid">
+    <div class="hero__copy">
+      <h1 class="display">Vos fichiers Excel travaillent. Vous, vous décidez.</h1>
+      <p class="lede">Je prépare, sur demande, les rapports et les analyses dont vous avez besoin pour décider : vos chiffres mis en forme, expliqués et commentés.</p>
+      <div class="hero__actions">
+        <a class="btn" href="{% url 'contact' %}">Réserver un appel gratuit</a>
+        <a class="btn btn--ghost" href="{% url 'services' %}">Voir les services et tarifs</a>
+      </div>
+      <p class="hero__sig">{{ site.owner }}, {{ site.owner_title|lower }}</p>
+    </div>
+
+
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 class="h2">Ce que je propose</h2>
+      <p class="muted">Des prix fixés avant de commencer. Vous payez un résultat, pas des heures.</p>
+    </div>
+    <ul class="ledger">
+      {% for s in services %}
+      <li class="ledger__row">
+        <h3 class="ledger__name">{{ s.name }}</h3>
+        <p class="ledger__text">{{ s.delivery }}</p>
+        <p class="ledger__price">{{ s.price }}</p>
+      </li>
+      {% endfor %}
+    </ul>
+    <p class="more"><a href="{% url 'services' %}">Tous les services, délais et conditions</a></p>
+  </div>
+</section>
+
+<section class="band band--ink">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 class="h2">Comment se passe un projet</h2>
+    </div>
+    <ol class="steps">
+      {% for title, text in process %}
+      <li class="steps__item">
+        <span class="steps__n" aria-hidden="true">{{ forloop.counter }}</span>
+        <h3 class="steps__title">{{ title }}</h3>
+        <p>{{ text }}</p>
+      </li>
+      {% endfor %}
+    </ol>
+  </div>
+</section>
+
+<section class="band band--blue">
+  <div class="wrap cta">
+    <h2 class="h2">Parlez-moi du rapport ou de l'analyse dont vous avez besoin.</h2>
+    <p>Trente minutes au téléphone ou en visio. Vous repartez avec une estimation claire, que vous travailliez avec moi ou non.</p>
+    <a class="btn btn--light" href="{% url 'contact' %}">Réserver un appel gratuit</a>
+  </div>
+</section>
+{% endblock %}
